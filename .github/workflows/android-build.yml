@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip -q Manhwa.zip -d .
+        run: unzip -o -q Manhwa.zip -d project
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -37,10 +37,11 @@ jobs:
           echo "KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
 
       - name: Build release bundle
+        working-directory: project
         run: gradle :app:bundleRelease --stacktrace
 
       - name: Upload AAB
         uses: actions/upload-artifact@v4
         with:
           name: panelvoice-aab
-          path: app/build/outputs/bundle/release/*.aab
+          path: project/app/build/outputs/bundle/release/*.aab
