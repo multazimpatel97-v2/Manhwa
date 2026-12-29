@@ -36,12 +36,18 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           echo "KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
 
-      - name: Build release bundle
+      - name: Build release AAB and APK
         working-directory: project
-        run: gradle :app:bundleRelease --stacktrace
+        run: gradle :app:bundleRelease :app:assembleRelease --stacktrace
 
-      - name: Upload AAB
+      - name: Upload AAB (Play Store)
         uses: actions/upload-artifact@v4
         with:
           name: panelvoice-aab
           path: project/app/build/outputs/bundle/release/*.aab
+
+      - name: Upload APK (phone testing)
+        uses: actions/upload-artifact@v4
+        with:
+          name: panelvoice-apk
+          path: project/app/build/outputs/apk/release/*.apk
